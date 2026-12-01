@@ -20,6 +20,12 @@ if (LINE.length < 1 || LINE.length > 160) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   fail("line must be a single line");
 }
+if (LINE.includes("  ")) {
+  fail("line must not contain double spaces");
+}
+if (LINE.includes("\t")) {
+  fail("line must not contain tab characters");
+}
 if (!LINE.endsWith(".")) {
   fail("line must end with a period");
 }
